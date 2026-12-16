@@ -52,6 +52,30 @@
       "song": "Želena pesem",
       "message": "Njihovo sporočilo",
       "why": "To e-pošto prejemate, ker je v nastavitvah potrditev vklopljeno »Pošlji mi e-pošto, ko nekdo odgovori«."
+    },
+    "mentioned": {
+      "title": "{who} vas je omenil(a)",
+      "on": {
+        "task": "Opravilo: {subject} · {text}",
+        "vendor": "Ponudnik: {subject} · {text}",
+        "venue": "Prizorišče: {subject} · {text}",
+        "guest": "Gost: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Komentarji",
+    "hint": "Vpišite @ in dodajte nekoga v pogovor. Dobil bo obvestilo.",
+    "loading": "Nalagam komentarje …",
+    "empty": "Komentarjev še ni.",
+    "placeholder": "Napišite komentar … Z @ omenite nekoga",
+    "placeholderAlone": "Napišite komentar …",
+    "send": "Pošlji komentar",
+    "people": "Osebe, ki jih lahko omenite",
+    "delete": "Izbriši komentar",
+    "deleteTitle": "Želite izbrisati ta komentar?",
+    "someone": "Nekdo",
+    "notified": "{names} bo dobil(a) obvestilo"
   }
 }

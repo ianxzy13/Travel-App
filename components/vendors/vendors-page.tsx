@@ -113,7 +113,7 @@ export function VendorsPage({
               {location && (
                 <FindVendorsDropdown
                   location={location}
-                  category={category !== "all" ? categoryName.get(category) ?? null : null}
+                  category={category !== "all" ? (categoryName.get(category) ?? null) : null}
                 />
               )}
               <Button size="sm" onClick={() => setSheet("new")}>

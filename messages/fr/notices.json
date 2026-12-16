@@ -52,6 +52,30 @@
       "song": "Chanson demandée",
       "message": "Leur message",
       "why": "Vous recevez cet e-mail car « M’envoyer un e-mail quand quelqu’un répond » est activé dans vos réglages RSVP."
+    },
+    "mentioned": {
+      "title": "{who} vous a mentionné(e)",
+      "on": {
+        "task": "Tâche : {subject} · {text}",
+        "vendor": "Prestataire : {subject} · {text}",
+        "venue": "Lieu : {subject} · {text}",
+        "guest": "Invité : {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Commentaires",
+    "hint": "Tapez @ pour inviter quelqu’un dans la discussion. Il ou elle sera notifié(e).",
+    "loading": "Chargement des commentaires…",
+    "empty": "Pas encore de commentaires.",
+    "placeholder": "Écrivez un commentaire… Tapez @ pour mentionner quelqu’un",
+    "placeholderAlone": "Écrivez un commentaire…",
+    "send": "Envoyer le commentaire",
+    "people": "Personnes à mentionner",
+    "delete": "Supprimer le commentaire",
+    "deleteTitle": "Supprimer ce commentaire ?",
+    "someone": "Quelqu’un",
+    "notified": "{names} recevra une notification"
   }
 }

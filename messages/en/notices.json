@@ -1,21 +1,38 @@
 {
   "notices": {
-    "rsvpReplied": { "title": "{name} replied", "body": "{attending} attending, {declined} not attending" },
+    "rsvpReplied": {
+      "title": "{name} replied",
+      "body": "{attending} attending, {declined} not attending"
+    },
     "rsvpUpdated": {
       "title": "{name} updated their RSVP",
       "body": "{attending} attending, {declined} not attending"
     },
-    "taskAssigned": { "title": "{who} gave you a to-do", "body": "{title}", "bodyDue": "{title} · due {date}" },
+    "taskAssigned": {
+      "title": "{who} gave you a to-do",
+      "body": "{title}",
+      "bodyDue": "{title} · due {date}"
+    },
     "someone": "Someone",
-    "paymentSoon": { "title": "Payment due soon: {name}", "body": "{amount} · due {date}" },
-    "paymentLate": { "title": "Payment overdue: {name}", "body": "{amount} · due {date}" },
+    "paymentSoon": {
+      "title": "Payment due soon: {name}",
+      "body": "{amount} · due {date}"
+    },
+    "paymentLate": {
+      "title": "Payment overdue: {name}",
+      "body": "{amount} · due {date}"
+    },
     "hotelCutoff": {
       "title": "Room block cut-off soon: {name}",
       "body": "Guests must book by {date}",
       "bodyRooms": "Guests must book by {date} · {booked} of {held} rooms booked"
     },
-    "taskDueToday": { "title": "Due today: {title}" },
-    "taskDue": { "title": "Due {date}: {title}" },
+    "taskDueToday": {
+      "title": "Due today: {title}"
+    },
+    "taskDue": {
+      "title": "Due {date}: {title}"
+    },
     "tasksOverdue": {
       "title": "{count, plural, one {# to-do is overdue} other {# to-dos are overdue}}",
       "body": "{title}",
@@ -35,6 +52,30 @@
       "song": "Song request",
       "message": "Their message",
       "why": "You get this email because “Email me when someone replies” is on in your RSVP settings."
+    },
+    "mentioned": {
+      "title": "{who} mentioned you",
+      "on": {
+        "task": "To-do: {subject} · {text}",
+        "vendor": "Vendor: {subject} · {text}",
+        "venue": "Venue: {subject} · {text}",
+        "guest": "Guest: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Comments",
+    "hint": "Type @ to bring someone in. They get a notification.",
+    "loading": "Loading comments…",
+    "empty": "No comments yet.",
+    "placeholder": "Write a comment… Type @ to mention someone",
+    "placeholderAlone": "Write a comment…",
+    "send": "Send comment",
+    "people": "People you can mention",
+    "delete": "Delete comment",
+    "deleteTitle": "Delete this comment?",
+    "someone": "Someone",
+    "notified": "{names} will get a notification"
   }
 }

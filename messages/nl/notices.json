@@ -52,6 +52,30 @@
       "song": "Verzoeknummer",
       "message": "Hun bericht",
       "why": "Je krijgt deze mail omdat ‘Mail me als iemand reageert’ aan staat in je RSVP-instellingen."
+    },
+    "mentioned": {
+      "title": "{who} heeft je genoemd",
+      "on": {
+        "task": "Taak: {subject} · {text}",
+        "vendor": "Leverancier: {subject} · {text}",
+        "venue": "Locatie: {subject} · {text}",
+        "guest": "Gast: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Reacties",
+    "hint": "Typ @ om iemand erbij te halen. Diegene krijgt een melding.",
+    "loading": "Reacties laden…",
+    "empty": "Nog geen reacties.",
+    "placeholder": "Schrijf een reactie… Typ @ om iemand te noemen",
+    "placeholderAlone": "Schrijf een reactie…",
+    "send": "Reactie versturen",
+    "people": "Mensen die je kunt noemen",
+    "delete": "Reactie verwijderen",
+    "deleteTitle": "Deze reactie verwijderen?",
+    "someone": "Iemand",
+    "notified": "{names} krijgt een melding"
   }
 }

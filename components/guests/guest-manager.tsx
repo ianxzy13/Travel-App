@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Download, Plus, Tags, Upload, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { PageHeader } from "@/components/app/page-header";
@@ -29,24 +30,38 @@ import type { GuestPageData } from "./types";
 /** The whole /app/guests screen. Filtering and sorting happen in the browser. */
 export function GuestManager(data: GuestPageData) {
   const {
-    guests, households, events, tags, names, canEdit, emailConfigured, coupleLanguage,
-    currentMemberId, currentRole, members,
+    guests,
+    households,
+    events,
+    tags,
+    names,
+    canEdit,
+    emailConfigured,
+    coupleLanguage,
+    currentMemberId,
+    currentRole,
+    members,
   } = data;
   const t = useTranslations("guests");
   const locale = useLocale();
 
   // Parents start on "My guests", but only once they manage someone:
   // an empty list on day one looks like the guests are gone.
-  const managesSome =
-    !!currentMemberId && households.some((h) => h.managedBy === currentMemberId);
-  const defaultFilters: GuestFilters = currentRole === "parent" && managesSome
-    ? { ...DEFAULT_FILTERS, managedBy: currentMemberId! }
-    : DEFAULT_FILTERS;
+  const managesSome = !!currentMemberId && households.some((h) => h.managedBy === currentMemberId);
+  const defaultFilters: GuestFilters =
+    currentRole === "parent" && managesSome
+      ? { ...DEFAULT_FILTERS, managedBy: currentMemberId! }
+      : DEFAULT_FILTERS;
   const [filters, setFilters] = useState<GuestFilters>(defaultFilters);
   const [sort, setSort] = useState<SortState>({ key: "name", dir: "asc" });
   const [grouped, setGrouped] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [sheet, setSheet] = useState<SheetMode>(null);
+  // a notification link (?guest=…) opens that guest straight away
+  const openId = useSearchParams().get("guest");
+  const [sheet, setSheet] = useState<SheetMode>(() => {
+    const guest = canEdit && openId ? guests.find((g) => g.id === openId) : undefined;
+    return guest ? { kind: "edit", guest } : null;
+  });
   const [tagsOpen, setTagsOpen] = useState(false);
   const [householdId, setHouseholdId] = useState<string | null>(null);
   const [emailOpen, setEmailOpen] = useState(false);
@@ -76,7 +91,8 @@ export function GuestManager(data: GuestPageData) {
     [guests, filters, sort, coupleLanguage, locale],
   );
   const groups: GuestGroup[] = useMemo(
-    () => (grouped ? groupByHousehold(visible, locale) : [{ id: "all", name: "", guests: visible }]),
+    () =>
+      grouped ? groupByHousehold(visible, locale) : [{ id: "all", name: "", guests: visible }],
     [grouped, visible, locale],
   );
 

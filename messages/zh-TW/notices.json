@@ -52,6 +52,30 @@
       "song": "點歌",
       "message": "他們的留言",
       "why": "你收到這封信，是因為回覆設定中開啟了「有人回覆時寄信給我」。"
+    },
+    "mentioned": {
+      "title": "{who} 提到了你",
+      "on": {
+        "task": "待辦：{subject} · {text}",
+        "vendor": "廠商：{subject} · {text}",
+        "venue": "場地：{subject} · {text}",
+        "guest": "賓客：{subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "留言",
+    "hint": "輸入 @ 邀請他人參與，對方會收到通知。",
+    "loading": "正在載入留言…",
+    "empty": "還沒有留言。",
+    "placeholder": "寫留言… 輸入 @ 提及某人",
+    "placeholderAlone": "寫留言…",
+    "send": "送出留言",
+    "people": "可以提及的人",
+    "delete": "刪除留言",
+    "deleteTitle": "刪除這則留言？",
+    "someone": "某人",
+    "notified": "{names} 將收到通知"
   }
 }

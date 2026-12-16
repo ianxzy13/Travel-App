@@ -52,6 +52,30 @@
       "song": "Pedido de música",
       "message": "A mensagem deles",
       "why": "Recebe este email porque «Enviar-me um email quando alguém responder» está ativado nas definições de confirmações."
+    },
+    "mentioned": {
+      "title": "{who} mencionou você",
+      "on": {
+        "task": "Tarefa: {subject} · {text}",
+        "vendor": "Fornecedor: {subject} · {text}",
+        "venue": "Local: {subject} · {text}",
+        "guest": "Convidado: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Comentários",
+    "hint": "Escreva @ para chamar alguém. A pessoa recebe uma notificação.",
+    "loading": "A carregar comentários…",
+    "empty": "Ainda não há comentários.",
+    "placeholder": "Escreva um comentário… Use @ para mencionar alguém",
+    "placeholderAlone": "Escreva um comentário…",
+    "send": "Enviar comentário",
+    "people": "Pessoas que pode mencionar",
+    "delete": "Eliminar comentário",
+    "deleteTitle": "Eliminar este comentário?",
+    "someone": "Alguém",
+    "notified": "{names} vai receber uma notificação"
   }
 }

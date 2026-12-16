@@ -52,6 +52,30 @@
       "song": "Permintaan lagu",
       "message": "Pesan mereka",
       "why": "Anda menerima email ini karena “Kirimi saya email saat seseorang membalas” aktif di pengaturan RSVP."
+    },
+    "mentioned": {
+      "title": "{who} menyebut Anda",
+      "on": {
+        "task": "Tugas: {subject} · {text}",
+        "vendor": "Vendor: {subject} · {text}",
+        "venue": "Tempat: {subject} · {text}",
+        "guest": "Tamu: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Komentar",
+    "hint": "Ketik @ untuk mengajak seseorang. Mereka akan mendapat notifikasi.",
+    "loading": "Memuat komentar…",
+    "empty": "Belum ada komentar.",
+    "placeholder": "Tulis komentar… Ketik @ untuk menyebut seseorang",
+    "placeholderAlone": "Tulis komentar…",
+    "send": "Kirim komentar",
+    "people": "Orang yang bisa disebut",
+    "delete": "Hapus komentar",
+    "deleteTitle": "Hapus komentar ini?",
+    "someone": "Seseorang",
+    "notified": "{names} akan mendapat notifikasi"
   }
 }

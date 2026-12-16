@@ -52,6 +52,30 @@
       "song": "Şarkı isteği",
       "message": "Mesajları",
       "why": "Bu e-postayı, LCV ayarlarınızda “Biri yanıt verdiğinde bana e-posta gönder” açık olduğu için alıyorsunuz."
+    },
+    "mentioned": {
+      "title": "{who} sizden bahsetti",
+      "on": {
+        "task": "Yapılacak: {subject} · {text}",
+        "vendor": "Tedarikçi: {subject} · {text}",
+        "venue": "Mekân: {subject} · {text}",
+        "guest": "Misafir: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Yorumlar",
+    "hint": "Birini dahil etmek için @ yazın. Bildirim alır.",
+    "loading": "Yorumlar yükleniyor…",
+    "empty": "Henüz yorum yok.",
+    "placeholder": "Yorum yazın… Birinden bahsetmek için @ yazın",
+    "placeholderAlone": "Yorum yazın…",
+    "send": "Yorumu gönder",
+    "people": "Bahsedebileceğiniz kişiler",
+    "delete": "Yorumu sil",
+    "deleteTitle": "Bu yorum silinsin mi?",
+    "someone": "Biri",
+    "notified": "{names} bildirim alacak"
   }
 }

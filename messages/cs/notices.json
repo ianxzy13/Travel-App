@@ -52,6 +52,30 @@
       "song": "Přání písně",
       "message": "Jejich vzkaz",
       "why": "Tento e-mail dostáváte, protože v nastavení odpovědí je zapnuto „Poslat mi e-mail, když někdo odpoví“."
+    },
+    "mentioned": {
+      "title": "{who} vás zmínil(a)",
+      "on": {
+        "task": "Úkol: {subject} · {text}",
+        "vendor": "Dodavatel: {subject} · {text}",
+        "venue": "Místo: {subject} · {text}",
+        "guest": "Host: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Komentáře",
+    "hint": "Napište @ a přizvěte někoho. Dostane upozornění.",
+    "loading": "Načítání komentářů…",
+    "empty": "Zatím žádné komentáře.",
+    "placeholder": "Napište komentář… Pomocí @ někoho zmíníte",
+    "placeholderAlone": "Napište komentář…",
+    "send": "Odeslat komentář",
+    "people": "Lidé, které můžete zmínit",
+    "delete": "Smazat komentář",
+    "deleteTitle": "Smazat tento komentář?",
+    "someone": "Někdo",
+    "notified": "{names} dostane upozornění"
   }
 }

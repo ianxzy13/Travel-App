@@ -52,6 +52,30 @@
       "song": "Prośba o piosenkę",
       "message": "Ich wiadomość",
       "why": "Otrzymujesz tę wiadomość, bo w ustawieniach potwierdzeń włączona jest opcja „Wyślij mi e-mail, gdy ktoś odpowie”."
+    },
+    "mentioned": {
+      "title": "{who} oznaczył(a) Cię",
+      "on": {
+        "task": "Zadanie: {subject} · {text}",
+        "vendor": "Usługodawca: {subject} · {text}",
+        "venue": "Miejsce: {subject} · {text}",
+        "guest": "Gość: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Komentarze",
+    "hint": "Wpisz @, aby kogoś dołączyć. Dostanie powiadomienie.",
+    "loading": "Wczytywanie komentarzy…",
+    "empty": "Brak komentarzy.",
+    "placeholder": "Napisz komentarz… Wpisz @, aby kogoś oznaczyć",
+    "placeholderAlone": "Napisz komentarz…",
+    "send": "Wyślij komentarz",
+    "people": "Osoby, które możesz oznaczyć",
+    "delete": "Usuń komentarz",
+    "deleteTitle": "Usunąć ten komentarz?",
+    "someone": "Ktoś",
+    "notified": "{names} dostanie powiadomienie"
   }
 }

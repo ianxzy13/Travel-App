@@ -52,6 +52,30 @@
       "song": "Låtönskemål",
       "message": "Deras meddelande",
       "why": "Du får det här mejlet eftersom ”Mejla mig när någon svarar” är påslaget i dina OSA-inställningar."
+    },
+    "mentioned": {
+      "title": "{who} nämnde dig",
+      "on": {
+        "task": "Att göra: {subject} · {text}",
+        "vendor": "Leverantör: {subject} · {text}",
+        "venue": "Plats: {subject} · {text}",
+        "guest": "Gäst: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Kommentarer",
+    "hint": "Skriv @ för att ta med någon. Hen får en avisering.",
+    "loading": "Laddar kommentarer…",
+    "empty": "Inga kommentarer än.",
+    "placeholder": "Skriv en kommentar… Skriv @ för att nämna någon",
+    "placeholderAlone": "Skriv en kommentar…",
+    "send": "Skicka kommentar",
+    "people": "Personer du kan nämna",
+    "delete": "Ta bort kommentar",
+    "deleteTitle": "Ta bort den här kommentaren?",
+    "someone": "Någon",
+    "notified": "{names} får en avisering"
   }
 }
