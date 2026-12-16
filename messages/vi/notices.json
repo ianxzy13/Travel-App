@@ -52,6 +52,30 @@
       "song": "Yêu cầu bài hát",
       "message": "Lời nhắn của họ",
       "why": "Bạn nhận được email này vì “Gửi email cho tôi khi có người trả lời” đang bật trong cài đặt xác nhận."
+    },
+    "mentioned": {
+      "title": "{who} đã nhắc đến bạn",
+      "on": {
+        "task": "Việc cần làm: {subject} · {text}",
+        "vendor": "Nhà cung cấp: {subject} · {text}",
+        "venue": "Địa điểm: {subject} · {text}",
+        "guest": "Khách: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Bình luận",
+    "hint": "Gõ @ để gọi ai đó vào. Họ sẽ nhận được thông báo.",
+    "loading": "Đang tải bình luận…",
+    "empty": "Chưa có bình luận nào.",
+    "placeholder": "Viết bình luận… Gõ @ để nhắc đến ai đó",
+    "placeholderAlone": "Viết bình luận…",
+    "send": "Gửi bình luận",
+    "people": "Những người bạn có thể nhắc đến",
+    "delete": "Xóa bình luận",
+    "deleteTitle": "Xóa bình luận này?",
+    "someone": "Ai đó",
+    "notified": "{names} sẽ nhận được thông báo"
   }
 }

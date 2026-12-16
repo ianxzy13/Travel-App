@@ -52,6 +52,30 @@
       "song": "Canción pedida",
       "message": "Su mensaje",
       "why": "Recibes este correo porque «Avisarme por correo cuando alguien responda» está activado en los ajustes de confirmaciones."
+    },
+    "mentioned": {
+      "title": "{who} te mencionó",
+      "on": {
+        "task": "Tarea: {subject} · {text}",
+        "vendor": "Proveedor: {subject} · {text}",
+        "venue": "Lugar: {subject} · {text}",
+        "guest": "Invitado: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Comentarios",
+    "hint": "Escribe @ para avisar a alguien. Recibirá una notificación.",
+    "loading": "Cargando comentarios…",
+    "empty": "Aún no hay comentarios.",
+    "placeholder": "Escribe un comentario… Usa @ para mencionar a alguien",
+    "placeholderAlone": "Escribe un comentario…",
+    "send": "Enviar comentario",
+    "people": "Personas que puedes mencionar",
+    "delete": "Eliminar comentario",
+    "deleteTitle": "¿Eliminar este comentario?",
+    "someone": "Alguien",
+    "notified": "{names} recibirá una notificación"
   }
 }

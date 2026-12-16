@@ -553,6 +553,20 @@ export type TaskCommentRow = {
   wedding_id: string;
   author_id: string;
   body: string;
+  mentions: string[];
+  created_at: string;
+};
+
+export type CommentSubject = "vendor" | "venue" | "guest";
+
+export type CommentRow = {
+  id: string;
+  wedding_id: string;
+  subject_type: CommentSubject;
+  subject_id: string;
+  author_id: string;
+  body: string;
+  mentions: string[];
   created_at: string;
 };
 
@@ -844,6 +858,10 @@ export type Database = {
       >;
       plan_overrides: Table<PlanOverrideRow, "wedding_id" | "plan">;
       task_comments: Table<TaskCommentRow, "task_id" | "wedding_id" | "author_id" | "body">;
+      comments: Table<
+        CommentRow,
+        "wedding_id" | "subject_type" | "subject_id" | "author_id" | "body"
+      >;
       activity_log: Table<ActivityLogRow, "wedding_id" | "kind">;
       gifts: Table<GiftRow, "wedding_id" | "description" | "from_name">;
       schedule_items: Table<ScheduleItemRow, "wedding_id" | "start_time" | "title">;

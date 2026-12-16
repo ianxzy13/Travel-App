@@ -52,6 +52,30 @@
       "song": "点歌",
       "message": "他们的留言",
       "why": "你收到这封邮件，是因为回复设置中开启了“有人回复时给我发邮件”。"
+    },
+    "mentioned": {
+      "title": "{who} 提到了你",
+      "on": {
+        "task": "待办：{subject} · {text}",
+        "vendor": "供应商：{subject} · {text}",
+        "venue": "场地：{subject} · {text}",
+        "guest": "宾客：{subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "评论",
+    "hint": "输入 @ 邀请他人参与，对方会收到通知。",
+    "loading": "正在加载评论…",
+    "empty": "还没有评论。",
+    "placeholder": "写评论… 输入 @ 提及某人",
+    "placeholderAlone": "写评论…",
+    "send": "发送评论",
+    "people": "可以提及的人",
+    "delete": "删除评论",
+    "deleteTitle": "删除这条评论？",
+    "someone": "某人",
+    "notified": "{names} 将收到通知"
   }
 }

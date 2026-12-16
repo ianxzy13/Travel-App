@@ -117,52 +117,6 @@ export async function moveTask(taskId: string, sortOrder: number): Promise<Actio
   return done();
 }
 
-// ─── Task comments ───
-
-export async function addComment(
-  taskId: string,
-  body: string,
-): Promise<ActionResult<{ id: string }>> {
-  const user = await requireUser();
-  const { wedding } = await requireWedding();
-  if (!id.safeParse(taskId).success) return noPermission();
-  const trimmed = body.trim();
-  if (!trimmed || trimmed.length > 2000) return await err("generic");
-  const sb = await createClient();
-  const { data, error } = await sb
-    .from("task_comments")
-    .insert({ task_id: taskId, wedding_id: wedding.id, author_id: user.id, body: trimmed })
-    .select("id")
-    .single();
-  if (error) return fail("addComment", error);
-  logActivity(wedding.id, user.id, "comment.add");
-  revalidatePath("/app/tasks");
-  return { ok: true, data: { id: data.id } };
-}
-
-export async function deleteComment(commentId: string): Promise<ActionResult> {
-  await requireUser();
-  await requireWedding();
-  if (!id.safeParse(commentId).success) return noPermission();
-  const sb = await createClient();
-  const { error } = await sb.from("task_comments").delete().eq("id", commentId);
-  if (error) return fail("deleteComment", error);
-  revalidatePath("/app/tasks");
-  return { ok: true };
-}
-
-export async function loadComments(taskId: string) {
-  await requireWedding();
-  if (!id.safeParse(taskId).success) return [];
-  const sb = await createClient();
-  const { data } = await sb
-    .from("task_comments")
-    .select("id, body, author_id, created_at")
-    .eq("task_id", taskId)
-    .order("created_at", { ascending: true });
-  return data ?? [];
-}
-
 /** Adds the suggested timeline (only the tasks that aren't there yet). */
 export async function addSuggestedTasks(): Promise<ActionResult<{ added: number }>> {
   const user = await requireUser();

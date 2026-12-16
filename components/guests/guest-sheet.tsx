@@ -14,6 +14,7 @@ import {
   removeRelationship,
   saveGuest,
 } from "@/app/app/guests/actions";
+import { CommentThread } from "@/components/comments/comment-thread";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { FormField } from "@/components/form-field";
 import { LanguageSelect } from "@/components/language-select";
@@ -477,6 +478,8 @@ function GuestForm(props: Props & { mode: NonNullable<SheetMode> }) {
             />
           </Section>
         )}
+
+        {editing && <CommentThread target={{ type: "guest", id: editing.id }} />}
       </form>
 
       <SheetFooter className="flex-row flex-wrap items-center gap-2 border-t px-6 py-4">

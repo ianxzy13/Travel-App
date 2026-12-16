@@ -52,6 +52,30 @@
       "song": "Željena pjesma",
       "message": "Njihova poruka",
       "why": "Ovu poruku primate jer je u postavkama potvrda uključeno „Pošalji mi e-poruku kad netko odgovori”."
+    },
+    "mentioned": {
+      "title": "{who} vas je spomenuo/la",
+      "on": {
+        "task": "Zadatak: {subject} · {text}",
+        "vendor": "Dobavljač: {subject} · {text}",
+        "venue": "Lokacija: {subject} · {text}",
+        "guest": "Gost: {subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "Komentari",
+    "hint": "Upišite @ i uključite nekoga. Dobit će obavijest.",
+    "loading": "Učitavanje komentara…",
+    "empty": "Još nema komentara.",
+    "placeholder": "Napišite komentar… S @ spomenite nekoga",
+    "placeholderAlone": "Napišite komentar…",
+    "send": "Pošalji komentar",
+    "people": "Osobe koje možete spomenuti",
+    "delete": "Izbriši komentar",
+    "deleteTitle": "Izbrisati ovaj komentar?",
+    "someone": "Netko",
+    "notified": "{names} će dobiti obavijest"
   }
 }

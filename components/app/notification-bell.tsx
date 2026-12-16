@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import {
+  AtSign,
   Bell,
   CalendarClock,
   Hotel,
@@ -75,6 +76,13 @@ function noticeText(n: NotificationItem, t: NoticeT, locale: string) {
               })
             : t("hotelCutoff.body", { date: date("due") }),
       };
+    case "mentioned": {
+      const on = ["task", "vendor", "venue", "guest"].includes(str("on")) ? str("on") : "other";
+      return {
+        title: t("mentioned.title", { who: str("who") || t("someone") }),
+        body: t(`mentioned.on.${on as "task"}`, { subject: str("subject"), text: str("text") }),
+      };
+    }
     case "taskDueToday":
       return { title: t("taskDueToday.title", { title: str("title") }), body: null };
     case "taskDue":
@@ -97,6 +105,7 @@ const ICONS: Record<string, LucideIcon> = {
   payment: Wallet,
   hotel: Hotel,
   task: ListChecks,
+  mention: AtSign,
 };
 
 /** Bell with unread count: new RSVPs, to-dos given to you, and daily reminders (payments, hotels, overdue to-dos). */

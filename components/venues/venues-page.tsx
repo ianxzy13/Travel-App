@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -27,6 +28,7 @@ import {
 } from "@/app/app/venues/actions";
 import { PageHeader } from "@/components/app/page-header";
 import { MoneyInput } from "@/components/budget/money-input";
+import { CommentThread } from "@/components/comments/comment-thread";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PhotosField } from "@/components/files/photos-field";
 import { FormField } from "@/components/form-field";
@@ -89,7 +91,11 @@ export function VenuesPage({ venues, weddingId, currency, location, guestCount, 
   const [kind, setKind] = useState("all");
   const [compare, setCompare] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
-  const [sheet, setSheet] = useState<string | "new" | null>(null);
+  // a notification link (?venue=…) opens that venue straight away
+  const openId = useSearchParams().get("venue");
+  const [sheet, setSheet] = useState<string | "new" | null>(() =>
+    venues.some((v) => v.id === openId) ? openId : null,
+  );
 
   const visible = useMemo(
     () =>
@@ -541,6 +547,7 @@ function VenueForm({
 }) {
   const t = useTranslations("venues");
   const p = useTranslations("places");
+  const c = useTranslations("comments");
   const [pending, startTransition] = useTransition();
   const form = useForm({ resolver: zodResolver(venueSchema), defaultValues: toValues(venue) });
   const { errors } = form.formState;
@@ -752,10 +759,14 @@ function VenueForm({
                   total: venue.checklist.length,
                 })}
               </TabsTrigger>
+              <TabsTrigger value="comments">{c("title")}</TabsTrigger>
             </TabsList>
             <TabsContent value="details">{details}</TabsContent>
             <TabsContent value="checklist">
               <Checklist venueId={venue.id} items={venue.checklist} canEdit={canEdit} />
+            </TabsContent>
+            <TabsContent value="comments">
+              <CommentThread target={{ type: "venue", id: venue.id }} heading={false} />
             </TabsContent>
           </Tabs>
         ) : (

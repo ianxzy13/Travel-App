@@ -52,6 +52,30 @@
       "song": "リクエスト曲",
       "message": "メッセージ",
       "why": "出欠設定で「返信があったらメールで知らせる」がオンになっているため、このメールをお送りしています。"
+    },
+    "mentioned": {
+      "title": "{who} があなたをメンションしました",
+      "on": {
+        "task": "ToDo：{subject} · {text}",
+        "vendor": "業者：{subject} · {text}",
+        "venue": "会場：{subject} · {text}",
+        "guest": "ゲスト：{subject} · {text}",
+        "other": "{text}"
+      }
     }
+  },
+  "comments": {
+    "title": "コメント",
+    "hint": "@ を入力すると誰かを呼べます。相手に通知が届きます。",
+    "loading": "コメントを読み込み中…",
+    "empty": "まだコメントはありません。",
+    "placeholder": "コメントを書く… @ で誰かをメンション",
+    "placeholderAlone": "コメントを書く…",
+    "send": "コメントを送信",
+    "people": "メンションできる人",
+    "delete": "コメントを削除",
+    "deleteTitle": "このコメントを削除しますか？",
+    "someone": "誰か",
+    "notified": "{names} に通知が届きます"
   }
 }
