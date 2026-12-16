@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 import { isSupabaseConfigured, SUPABASE_KEY, SUPABASE_URL } from "./env";
+import { retryFetch } from "./retry-fetch";
 
 // Pages that require being signed in.
 const PROTECTED_PREFIXES = ["/app", "/onboarding", "/invite", "/print"];
@@ -24,6 +25,7 @@ export async function updateSession(
   if (!isSupabaseConfigured) return response;
 
   const supabase = createServerClient<Database>(SUPABASE_URL, SUPABASE_KEY, {
+    global: { fetch: retryFetch },
     cookies: {
       getAll() {
         return request.cookies.getAll();
