@@ -10,6 +10,7 @@ import { isRtl } from "@/i18n/locales";
 import { GUEST_NAMESPACES } from "@/i18n/messages";
 import { isGuestPath } from "@/i18n/request";
 import { greatVibes, rastellino } from "@/lib/website/fonts";
+import { canonicalSiteUrl, normalizeSiteUrl } from "@/lib/canonical-url";
 import "./globals.css";
 
 // Fonts of the theme (see app/theme.css): body, headings and the script accent.
@@ -27,7 +28,11 @@ const garamond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.VERCEL_ENV === "production"
+      ? canonicalSiteUrl()
+      : (normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000"),
+  ),
   title: { default: "Vow", template: "%s · Vow" },
 };
 
