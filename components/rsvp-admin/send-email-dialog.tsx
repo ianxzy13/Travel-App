@@ -15,29 +15,25 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 
 export type EmailTarget = { id: string; name: string; hasEmail: boolean };
 
-/** Choose invitation/reminder, add a note, preview, send. */
+/** Invitation emails: add a note, preview, send. */
 export function SendEmailDialog({
   open,
   onOpenChange,
   households,
   emailConfigured,
-  defaultKind = "invitation",
   onSent,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   households: EmailTarget[];
   emailConfigured: boolean;
-  defaultKind?: "invitation" | "reminder";
   onSent?: () => void;
 }) {
   const t = useTranslations("rsvpAdmin.email");
-  const [kind, setKind] = useState(defaultKind);
   const [note, setNote] = useState("");
   const [preview, setPreview] = useState<{ html: string; subject: string } | null>(null);
   const [pending, startTransition] = useTransition();
@@ -45,23 +41,19 @@ export function SendEmailDialog({
   const withEmail = households.filter((h) => h.hasEmail);
   const without = households.filter((h) => !h.hasEmail);
 
-  useEffect(() => {
-    if (open) setKind(defaultKind);
-  }, [open, defaultKind]);
-
-  // Refresh the preview shortly after the note or type changes.
+  // Refresh the preview shortly after the note changes.
   useEffect(() => {
     if (!open) return;
     const timer = setTimeout(async () => {
-      const result = await previewRsvpEmail(kind, note);
+      const result = await previewRsvpEmail(note);
       if (result.ok) setPreview(result.data);
     }, 400);
     return () => clearTimeout(timer);
-  }, [open, kind, note]);
+  }, [open, note]);
 
   function send() {
     startTransition(async () => {
-      const result = await sendRsvpEmails({ householdIds: withEmail.map((h) => h.id), kind, note });
+      const result = await sendRsvpEmails({ householdIds: withEmail.map((h) => h.id), note });
       if (!result.ok) {
         toast.error(result.error);
         return;
@@ -105,18 +97,6 @@ export function SendEmailDialog({
                   })}
                 </p>
               )}
-
-              <fieldset className="space-y-2">
-                <legend className="text-sm font-medium">{t("type")}</legend>
-                <RadioGroup value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
-                  <label className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value="invitation" /> {t("invitation")}
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value="reminder" /> {t("reminder")}
-                  </label>
-                </RadioGroup>
-              </fieldset>
 
               <div className="space-y-2">
                 <Label htmlFor="email-note">{t("note")}</Label>

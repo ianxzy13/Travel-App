@@ -347,9 +347,7 @@
     "love": "Varma hälsningar,",
     "personal": "{you, select, one {Den här länken är bara till dig. Dela den inte.} other {Den här länken är personlig för ert hushåll. Dela den inte.}}",
     "subjectInvite": "Ni är bjudna: bröllopet för {couple}",
-    "subjectReminder": "Påminnelse: svara på inbjudan till bröllopet för {couple}",
-    "smsInvite": "{sender}: Inbjudan till bröllop! OSA här: {link}",
-    "smsReminder": "{sender}: En påminnelse om att OSA: {link}"
+    "smsInvite": "{sender}: Inbjudan till bröllop! OSA här: {link}"
   },
   "travelEmail": {
     "preview": "{you, select, one {Dela dina reseplaner för bröllopet för {couple}} other {Dela era reseplaner för bröllopet för {couple}}}",

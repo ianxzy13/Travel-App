@@ -33,7 +33,6 @@ export function SendInviteDialog({
   households,
   emailConfigured,
   smsConfigured,
-  defaultKind = "invitation",
   defaultChannel = "email",
   onSent,
 }: {
@@ -44,13 +43,11 @@ export function SendInviteDialog({
   smsConfigured: boolean;
   couple: string;
   siteUrl: string;
-  defaultKind?: "invitation" | "reminder";
   defaultChannel?: Channel;
   onSent?: () => void;
 }) {
   const t = useTranslations("rsvpAdmin.invite");
   const [channel, setChannel] = useState<Channel>(defaultChannel);
-  const [kind, setKind] = useState(defaultKind);
   const [note, setNote] = useState("");
   const [preview, setPreview] = useState<{ html: string; subject: string; sms: string } | null>(
     null,
@@ -65,11 +62,8 @@ export function SendInviteDialog({
   const noContact = households.filter((h) => !h.hasEmail && !h.hasPhone);
 
   useEffect(() => {
-    if (open) {
-      setKind(defaultKind);
-      setChannel(defaultChannel);
-    }
-  }, [open, defaultKind, defaultChannel]);
+    if (open) setChannel(defaultChannel);
+  }, [open, defaultChannel]);
 
   useEffect(() => {
     if (!open) {
@@ -77,11 +71,11 @@ export function SendInviteDialog({
       return;
     }
     const timer = setTimeout(async () => {
-      const result = await previewRsvpEmail(kind, note);
+      const result = await previewRsvpEmail(note);
       if (result.ok) setPreview(result.data);
     }, 400);
     return () => clearTimeout(timer);
-  }, [open, kind, note]);
+  }, [open, note]);
 
   // Shown in the wedding's main language; each household gets it in its own.
   const smsPreviewText = preview?.sms ?? "";
@@ -94,7 +88,6 @@ export function SendInviteDialog({
       if (sendEmail && withEmail.length > 0) {
         const r = await sendRsvpEmails({
           householdIds: withEmail.map((h) => h.id),
-          kind,
           note,
         });
         if (!r.ok) {
@@ -113,7 +106,6 @@ export function SendInviteDialog({
       if (sendSms && withPhone.length > 0) {
         const r = await sendRsvpSms({
           householdIds: withPhone.map((h) => h.id),
-          kind,
           note,
         });
         if (!r.ok) {
@@ -216,18 +208,6 @@ export function SendInviteDialog({
                 )}
               </div>
 
-              {/* Kind */}
-              <fieldset className="space-y-2">
-                <legend className="text-sm font-medium">{t("type")}</legend>
-                <RadioGroup value={kind} onValueChange={(v) => setKind(v as typeof kind)}>
-                  <label className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value="invitation" /> {t("invitation")}
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <RadioGroupItem value="reminder" /> {t("reminder")}
-                  </label>
-                </RadioGroup>
-              </fieldset>
 
               {/* Note */}
               <div className="space-y-2">

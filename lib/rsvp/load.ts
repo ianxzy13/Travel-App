@@ -22,6 +22,8 @@ export type DashboardHousehold = {
   id: string;
   name: string;
   code: string;
+  /** the household's language code, "" = the couple's own language */
+  language: string;
   respondedAt: string | null;
   songRequest: string | null;
   message: string | null;
@@ -61,7 +63,7 @@ export async function loadRsvpDashboard(
     fetchAll((f, t) =>
       sb
         .from("households")
-        .select("id, name, rsvp_code, rsvp_responded_at, rsvp_song_request, rsvp_message")
+        .select("id, name, rsvp_code, preferred_language, rsvp_responded_at, rsvp_song_request, rsvp_message")
         .eq("wedding_id", wid)
         .order("name")
         .range(f, t),
@@ -136,6 +138,7 @@ export async function loadRsvpDashboard(
         id: h.id,
         name: h.name,
         code: h.rsvp_code,
+        language: h.preferred_language ?? "",
         respondedAt: h.rsvp_responded_at,
         songRequest: h.rsvp_song_request,
         message: h.rsvp_message,

@@ -20,7 +20,7 @@ Built with Next.js 15 (App Router, TypeScript), Tailwind CSS v4 + shadcn/ui, and
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Dashboard**              | Countdown, budget / RSVP / seating / to-do / inspiration cards, "next steps"                                               |
 | **Guests**                 | Households, sides, tags, A/B list, plus-ones, dietary needs, per-event invites, CSV import/export                          |
-| **RSVP**                   | Private link per household (`/r/K7P2QX`) or find-by-name, meals, deadline, email invites & reminders                       |
+| **RSVP**                   | Private link per household (`/r/K7P2QX`) or find-by-name, meals, deadline, email invites, reminder links                     |
 | **Seating chart**          | Tables & room items on a floor plan, drag guests or whole households, rules, auto-arrange, undo, live collaboration, print |
 | **Budget & vendors**       | Suggested categories, expenses, payment schedules, receipts, charts, CSV export, vendor book with contracts                |
 | **Venues, hotels, travel** | Venue comparison & visit checklists, room blocks, guest hotel assignments, flights & arrivals board                        |

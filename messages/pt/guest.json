@@ -347,9 +347,7 @@
     "love": "Com carinho,",
     "personal": "{you, select, one {Este link é só para ti. Por favor, não o partilhes.} other {Este link é pessoal para a vossa casa. Por favor, não o partilhem.}}",
     "subjectInvite": "Está convidado: casamento de {couple}",
-    "subjectReminder": "{you, select, one {Lembrete: confirma a tua presença no casamento de {couple}} other {Lembrete: confirmem a vossa presença no casamento de {couple}}}",
-    "smsInvite": "{sender}: Convite de casamento! {you, select, one {Confirma a tua presença} other {Confirmem a vossa presença}} aqui: {link}",
-    "smsReminder": "{sender}: Lembrete: {you, select, one {confirma a tua presença} other {confirmem a vossa presença}} aqui: {link}"
+    "smsInvite": "{sender}: Convite de casamento! {you, select, one {Confirma a tua presença} other {Confirmem a vossa presença}} aqui: {link}"
   },
   "travelEmail": {
     "preview": "{you, select, one {Partilha os teus planos de viagem para o casamento de {couple}} other {Partilhem os vossos planos de viagem para o casamento de {couple}}}",

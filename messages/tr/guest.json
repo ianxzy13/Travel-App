@@ -347,9 +347,7 @@
     "love": "Sevgiyle,",
     "personal": "{you, select, one {Bu bağlantı sadece sana özel. Lütfen paylaşma.} other {Bu bağlantı hanenize özel. Lütfen paylaşmayın.}}",
     "subjectInvite": "Davetlisiniz: {couple} düğünü",
-    "subjectReminder": "{you, select, one {Hatırlatma: {couple} düğünü için katılımını bildir} other {Hatırlatma: {couple} düğünü için katılımınızı bildirin}}",
-    "smsInvite": "{sender}: Düğün davetiyesi! {you, select, one {Katılımını buradan bildir} other {Katılımınızı buradan bildirin}}: {link}",
-    "smsReminder": "{sender}: Hatırlatma: {you, select, one {katılımını bildir} other {katılımınızı bildirin}}: {link}"
+    "smsInvite": "{sender}: Düğün davetiyesi! {you, select, one {Katılımını buradan bildir} other {Katılımınızı buradan bildirin}}: {link}"
   },
   "travelEmail": {
     "preview": "{you, select, one {{couple} düğünü için seyahat planlarını paylaş} other {{couple} düğünü için seyahat planlarınızı paylaşın}}",
