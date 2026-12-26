@@ -111,7 +111,6 @@
       "languageSet": "Keluarga mereka kini menerima semuanya dalam {language}",
       "languageDefault": "Sama dengan kami ({language})",
       "email": "Email keluarga mereka",
-      "emailTip": "Undangan atau pengingat lewat email",
       "delete": "Hapus {who}",
       "deleteTitle": "Hapus {who}?",
       "deleteText": "Pendamping, undangan acara, label, dan aturan tempat duduk mereka juga akan dihapus. Ini tidak dapat dibatalkan.",

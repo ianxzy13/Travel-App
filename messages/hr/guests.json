@@ -111,7 +111,6 @@
       "languageSet": "Njihova kućanstva sada sve dobivaju na jeziku: {language}",
       "languageDefault": "Isto kao naš ({language})",
       "email": "Pošalji e-poruku njihovim kućanstvima",
-      "emailTip": "Pozivnica ili podsjetnik e-poštom",
       "delete": "Izbriši: {who}",
       "deleteTitle": "Izbrisati: {who}?",
       "deleteText": "Izbrisat će se i njihova pratnja, pozivnice na događaje, oznake i pravila sjedenja. To se ne može poništiti.",

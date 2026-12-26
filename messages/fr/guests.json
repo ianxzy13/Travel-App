@@ -111,7 +111,6 @@
       "languageSet": "Leurs foyers reçoivent désormais tout en {language}",
       "languageDefault": "Comme la nôtre ({language})",
       "email": "Écrire à leurs foyers",
-      "emailTip": "Invitation ou rappel par e-mail",
       "delete": "Supprimer {who}",
       "deleteTitle": "Supprimer {who} ?",
       "deleteText": "Leurs accompagnants, invitations, étiquettes et règles de placement seront aussi supprimés. C’est irréversible.",

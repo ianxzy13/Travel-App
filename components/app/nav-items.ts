@@ -1,6 +1,7 @@
 import {
   Armchair,
   BedDouble,
+  BellRing,
   Camera,
   ClipboardList,
   Clock,
@@ -35,6 +36,7 @@ export type NavKey =
   | "paperwork"
   | "guests"
   | "rsvp"
+  | "reminders"
   | "seating"
   | "roomSharing"
   | "venues"
@@ -69,6 +71,7 @@ export const NAV_GROUPS: { key: NavGroupKey; items: NavItem[] }[] = [
     items: [
       { href: "/app/guests", key: "guests", icon: Users },
       { href: "/app/rsvp", key: "rsvp", icon: MailCheck },
+      { href: "/app/reminders", key: "reminders", icon: BellRing },
       { href: "/app/seating", key: "seating", icon: Armchair },
       { href: "/app/hotels/rooms", key: "roomSharing", icon: DoorOpen },
     ],

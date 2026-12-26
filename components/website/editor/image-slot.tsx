@@ -6,10 +6,12 @@ import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { REMINDER_BUCKET } from "@/lib/reminder/link";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const BUCKET = "wedding-files";
+type Folder = "website" | "rsvp" | "reminder";
 const MAX_BYTES = 10 * 1024 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -22,7 +24,7 @@ export async function uploadSiteImage(
   weddingId: string,
   file: File,
   errors: { wrongType: string; tooBig: string; failed: string },
-  folder: "website" | "rsvp" = "website",
+  folder: Folder = "website",
 ) {
   if (!IMAGE_TYPES.includes(file.type)) {
     toast.error(errors.wrongType);
@@ -35,7 +37,7 @@ export async function uploadSiteImage(
   const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(-60);
   const path = `${weddingId}/${folder}/${crypto.randomUUID()}-${safeName}`;
   const { error } = await createClient()
-    .storage.from(BUCKET)
+    .storage.from(folder === "reminder" ? REMINDER_BUCKET : BUCKET)
     .upload(path, file, { contentType: file.type, upsert: false });
   if (error) {
     console.error(error);
@@ -69,8 +71,8 @@ export function ImageSlot({
   onChange: (next: { path: string; url: string } | null) => void;
   aspect?: string;
   disabled?: boolean;
-  /** storage folder: website pictures, or the RSVP page cover photo */
-  folder?: "website" | "rsvp";
+  /** storage folder: website pictures, the RSVP page cover photo or the reminder picture */
+  folder?: Folder;
 }) {
   const t = useTranslations("websiteEditor.image");
   const errors = useImageErrors();

@@ -348,7 +348,6 @@
     "personal": "{you, select, one {Эта ссылка только для тебя. Пожалуйста, не пересылай её.} other {Эта ссылка только для вашей семьи. Пожалуйста, не пересылайте её.}}",
     "subjectInvite": "Приглашение на свадьбу: {couple}",
     "subjectReminder": "{you, select, one {Напоминание: ответь на приглашение на свадьбу: {couple}} other {Напоминание: ответьте на приглашение на свадьбу: {couple}}}",
-    "smsInvite": "{sender}: Приглашение на свадьбу! {you, select, one {Ответь} other {Ответьте}} здесь: {link}",
     "smsReminder": "{sender}: Напоминание – {you, select, one {ответь} other {ответьте}}, пожалуйста, на приглашение: {link}"
   },
   "travelEmail": {

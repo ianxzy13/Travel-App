@@ -78,6 +78,5 @@ export type GuestTravelPayload = z.infer<typeof guestTravelSchema>;
 
 export const sendEmailSchema = z.object({
   householdIds: z.array(z.uuid()).min(1, v("chooseHousehold")).max(1000),
-  kind: z.enum(["invitation", "reminder"]),
   note: z.string().trim().max(1000, v("tooLong", 1000)),
 });

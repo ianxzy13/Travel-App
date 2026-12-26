@@ -348,7 +348,6 @@
     "personal": "This link is personal to your household. Please don’t share it.",
     "subjectInvite": "You’re invited: {couple}’s wedding",
     "subjectReminder": "Reminder: please RSVP for {couple}’s wedding",
-    "smsInvite": "{sender}: You’re invited! RSVP here: {link}",
     "smsReminder": "{sender}: A friendly reminder to RSVP: {link}"
   },
   "travelEmail": {

@@ -348,7 +348,6 @@
     "personal": "{you, select, one {Αυτός ο σύνδεσμος είναι μόνο για σένα. Μην τον μοιραστείς.} other {Αυτός ο σύνδεσμος είναι μόνο για το νοικοκυριό σας. Μην τον μοιραστείτε.}}",
     "subjectInvite": "Πρόσκληση: ο γάμος {couple}",
     "subjectReminder": "{you, select, one {Υπενθύμιση: απάντησε στην πρόσκληση για τον γάμο: {couple}} other {Υπενθύμιση: απαντήστε στην πρόσκληση για τον γάμο: {couple}}}",
-    "smsInvite": "{sender}: Πρόσκληση σε γάμο! {you, select, one {Απάντησε} other {Απαντήστε}} εδώ: {link}",
     "smsReminder": "{sender}: Υπενθύμιση – {you, select, one {απάντησε} other {απαντήστε}} στην πρόσκληση εδώ: {link}"
   },
   "travelEmail": {

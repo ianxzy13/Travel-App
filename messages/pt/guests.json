@@ -111,7 +111,6 @@
       "languageSet": "Os agregados deles recebem agora tudo em {language}",
       "languageDefault": "Igual ao nosso ({language})",
       "email": "Enviar email aos agregados deles",
-      "emailTip": "Convite ou lembrete por email",
       "delete": "Eliminar {who}",
       "deleteTitle": "Eliminar {who}?",
       "deleteText": "Os acompanhantes, convites para eventos, etiquetas e regras de lugares também serão eliminados. Não pode ser desfeito.",

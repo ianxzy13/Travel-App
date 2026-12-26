@@ -64,6 +64,7 @@ export function BulkBar({
   languages: string[];
 }) {
   const t = useTranslations("guests.bulk");
+  const ti = useTranslations("rsvpAdmin");
   const g = useTranslations("guests");
   const [pending, startTransition] = useTransition();
   const who = t("who", { count: ids.length });
@@ -257,7 +258,7 @@ export function BulkBar({
               <Mail aria-hidden />
             </Button>
           </TooltipTrigger>
-          <TooltipContent>{t("emailTip")}</TooltipContent>
+          <TooltipContent>{ti("sendInvitation")}</TooltipContent>
         </Tooltip>
 
         <ConfirmDialog

@@ -348,7 +348,6 @@
     "personal": "{you, select, one {هذا الرابط خاص بك. يُرجى عدم مشاركته.} two {هذا الرابط خاص بكما. يُرجى عدم مشاركته.} other {هذا الرابط خاص بأسرتكم. يُرجى عدم مشاركته.}}",
     "subjectInvite": "دعوة: حفل زفاف {couple}",
     "subjectReminder": "تذكير: يُرجى تأكيد الحضور لحفل زفاف {couple}",
-    "smsInvite": "{sender}: دعوة إلى حفل زفاف! {you, select, one {أكّد حضورك} two {أكّدا حضوركما} other {أكّدوا حضوركم}} من هنا: {link}",
     "smsReminder": "{sender}: تذكير لطيف: {you, select, one {أكّد حضورك} two {أكّدا حضوركما} other {أكّدوا حضوركم}} من هنا: {link}"
   },
   "travelEmail": {

@@ -18,7 +18,7 @@ import {
   translationsSchema,
   weddingLanguagesSchema,
 } from "@/lib/validation/languages";
-import { canManage, getUser, requireWedding } from "@/lib/wedding";
+import { canEdit, canManage, getUser, requireWedding } from "@/lib/wedding";
 import { err, fail, invalid, noPermission } from "@/lib/errors";
 
 /**
@@ -133,7 +133,7 @@ export async function draftTranslations(
   to: string,
 ): Promise<ActionResult<Record<string, string>>> {
   const { role } = await requireWedding();
-  if (!canManage(role)) return noPermission();
+  if (!canEdit(role)) return noPermission();
   const parsed = z
     .object({
       texts: z

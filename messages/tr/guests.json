@@ -111,7 +111,6 @@
       "languageSet": "Haneleri artık her şeyi {language} alacak",
       "languageDefault": "Bizimkiyle aynı ({language})",
       "email": "Hanelerine e-posta gönder",
-      "emailTip": "E-postayla davet veya hatırlatma",
       "delete": "{who} sil",
       "deleteTitle": "{who} silinsin mi?",
       "deleteText": "Refakatçileri, etkinlik davetleri, etiketleri ve oturma kuralları da silinecek. Bu geri alınamaz.",

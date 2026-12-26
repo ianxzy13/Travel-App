@@ -111,7 +111,6 @@
       "languageSet": "Ich gospodarstwa dostaną teraz wszystko w języku: {language}",
       "languageDefault": "Taki jak nasz ({language})",
       "email": "Napisz do ich gospodarstw",
-      "emailTip": "Zaproszenie lub przypomnienie e-mailem",
       "delete": "Usuń: {who}",
       "deleteTitle": "Usunąć: {who}?",
       "deleteText": "Ich osoby towarzyszące, zaproszenia, etykiety i reguły usadzenia też zostaną usunięte. Tego nie można cofnąć.",

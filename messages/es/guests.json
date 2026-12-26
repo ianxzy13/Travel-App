@@ -111,7 +111,6 @@
       "languageSet": "Sus hogares ahora lo reciben todo en {language}",
       "languageDefault": "El mismo que el nuestro ({language})",
       "email": "Escribir a sus hogares",
-      "emailTip": "Invitación o recordatorio por correo",
       "delete": "Eliminar {who}",
       "deleteTitle": "¿Eliminar {who}?",
       "deleteText": "También se eliminarán sus acompañantes, invitaciones a eventos, etiquetas y reglas de mesa. No se puede deshacer.",

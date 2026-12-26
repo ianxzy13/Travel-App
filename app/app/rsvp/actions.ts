@@ -1,6 +1,5 @@
 "use server";
 
-import { requireFeature } from "@/lib/billing/server";
 import { render } from "@react-email/components";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
@@ -181,9 +180,7 @@ export async function recordRsvp(
   return { ok: true, data: data as RsvpResult };
 }
 
-// ---------- invitation & reminder emails ----------
-
-type Kind = "invitation" | "reminder";
+// ---------- invitation emails (reminders are links to copy: /app/reminders) ----------
 
 type Wedding = Awaited<ReturnType<typeof requireWedding>>["wedding"];
 
@@ -207,7 +204,6 @@ function emailLocale(wedding: Wedding, preferred: string | null | undefined): Lo
 /** Email props and subject, written in the household's language. */
 async function emailFor(
   wedding: Wedding,
-  kind: Kind,
   note: string,
   household: { name: string; code: string; language?: string | null; people?: number },
   at: LinkBase,
@@ -215,22 +211,20 @@ async function emailFor(
   const locale = emailLocale(wedding, household.language);
   const t = await guestTranslations(locale, "email", household.people);
   const couple = coupleName(wedding);
-  const invite = kind === "invitation";
   // the link opens the couple's website (or the RSVP page) in the same language
   const link = guestRsvpLink(at.siteUrl, household.code, at.home, locale);
   const deadline = wedding.rsvp_deadline ? fmtDate(wedding.rsvp_deadline, locale, "long") : null;
   const place = localized(wedding, locale, ["location"]).location;
   return {
-    subject: t(invite ? "subjectInvite" : "subjectReminder", { couple }),
+    subject: t("subjectInvite", { couple }),
     props: {
-      kind,
       lang: locale,
       rtl: isRtl(locale),
       text: {
-        preview: t(invite ? "previewInvite" : "previewReminder", { couple }),
-        eyebrow: t(invite ? "eyebrowInvite" : "eyebrowReminder"),
+        preview: t("previewInvite", { couple }),
+        eyebrow: t("eyebrowInvite"),
         dear: t("dear", { name: household.name }),
-        body: t(invite ? "bodyInvite" : "bodyReminder"),
+        body: t("bodyInvite"),
         button: t("button"),
         replyBy: deadline ? t("replyBy", { date: deadline }) : null,
         fallback: t("fallback", { link, code: household.code }),
@@ -252,28 +246,18 @@ async function emailFor(
 
 /** Renders the email as HTML for the preview in the send dialog. */
 export async function previewRsvpEmail(
-  kind: Kind,
   note: string,
-): Promise<ActionResult<{ html: string; subject: string; sms: string }>> {
+): Promise<ActionResult<{ html: string; subject: string }>> {
   const { wedding } = await requireWedding();
   const at = await linkBase(await createClient(), wedding);
-  const sms = await smsFor(
-    wedding,
-    kind,
-    note.slice(0, 300),
-    { code: "K7P2QX" },
-    coupleName(wedding),
-    at,
-  );
   const { props, subject } = await emailFor(
     wedding,
-    kind,
     note.slice(0, 1000),
     { name: (await getTranslations("rsvpAdmin.email"))("sampleHousehold"), code: "K7P2QX" },
     at,
   );
   const html = await render(RsvpEmail(props));
-  return { ok: true, data: { html, subject, sms } };
+  return { ok: true, data: { html, subject } };
 }
 
 export type SendSummary = {
@@ -293,7 +277,7 @@ export async function sendRsvpEmails(input: unknown): Promise<ActionResult<SendS
   const resend = getResend();
   if (!resend) return await err("emailNotSetUp");
 
-  const { householdIds, kind, note } = parsed.data;
+  const { householdIds, note } = parsed.data;
   const { wedding, supabase } = ctx;
 
   // Load households + guest emails (in batches: ids go in the URL).
@@ -374,7 +358,6 @@ export async function sendRsvpEmails(input: unknown): Promise<ActionResult<SendS
       chunk.map(async (h) => {
         const { props, subject } = await emailFor(
           wedding,
-          kind,
           note,
           {
             name: h.name,
@@ -408,7 +391,7 @@ export async function sendRsvpEmails(input: unknown): Promise<ActionResult<SendS
     const rows = chunk.map((h, idx) => ({
       wedding_id: wedding.id,
       household_id: h.id,
-      kind,
+      kind: "invitation" as const,
       to_emails: emailsByHousehold.get(h.id)!,
       resend_id: error ? null : (ids[idx]?.id ?? null),
       status: error ? ("failed" as const) : ("sent" as const),
@@ -427,154 +410,6 @@ export async function sendRsvpEmails(input: unknown): Promise<ActionResult<SendS
     return { ok: false, error: (await getTranslations("rsvpAdmin.email"))("refused") };
   }
   return { ok: true, data: { sent, failed, noEmail } };
-}
-
-// ---------- SMS invitations ----------
-
-/** The SMS text, in the household's language (like the emails). */
-async function smsFor(
-  wedding: Wedding,
-  kind: Kind,
-  note: string,
-  household: { code: string; language?: string | null; people?: number },
-  sender: string,
-  at: LinkBase,
-) {
-  const locale = emailLocale(wedding, household.language);
-  const t = await guestTranslations(locale, "email", household.people);
-  const link = guestRsvpLink(at.siteUrl, household.code, at.home, locale);
-  const body = t(kind === "invitation" ? "smsInvite" : "smsReminder", { sender, link });
-  return note ? `${body}\n${note}` : body;
-}
-
-type SmsSummary = { sent: number; failed: number; noPhone: string[] };
-
-export async function sendRsvpSms(input: unknown): Promise<ActionResult<SmsSummary>> {
-  const user = await requireUser();
-  const ctx = await editor();
-  if (!ctx) return noPermission();
-  const parsed = sendEmailSchema.safeParse(input);
-  if (!parsed.success) return await invalid(parsed.error);
-  const locked = await requireFeature(ctx.wedding.id, "sms");
-  if (locked) return locked;
-
-  const { getTwilio, twilioFrom } = await import("@/lib/sms/twilio");
-  const tw = getTwilio();
-  if (!tw) return { ok: false, error: "SMS is not configured (TWILIO_ACCOUNT_SID)." };
-
-  const { householdIds, kind, note } = parsed.data;
-  const { wedding, supabase } = ctx;
-
-  const households: {
-    id: string;
-    name: string;
-    rsvp_code: string;
-    preferred_language: string | null;
-    managed_by: string | null;
-  }[] = [];
-  const guestPhones: { household_id: string; phone: string }[] = [];
-
-  for (let i = 0; i < householdIds.length; i += 100) {
-    const batch = householdIds.slice(i, i + 100);
-    const [h, g] = await Promise.all([
-      supabase
-        .from("households")
-        .select("id, name, rsvp_code, preferred_language, managed_by")
-        .eq("wedding_id", wedding.id)
-        .in("id", batch),
-      supabase
-        .from("guests")
-        .select("id, household_id, phone")
-        .eq("wedding_id", wedding.id)
-        .in("household_id", batch)
-        .is("plus_one_of", null)
-        .not("phone", "is", null),
-    ]);
-    if (h.error || g.error) return fail("sendRsvpSms", h.error ?? g.error);
-    households.push(...h.data);
-    for (const guest of g.data) {
-      if (guest.phone?.trim()) {
-        guestPhones.push({ household_id: guest.household_id, phone: guest.phone.trim() });
-      }
-    }
-  }
-
-  // Resolve managed_by → member name for personalized SMS
-  const memberIds = [...new Set(households.map((h) => h.managed_by).filter(Boolean))] as string[];
-  const memberNames = new Map<string, string>();
-  if (memberIds.length > 0) {
-    const { data: members } = await supabase
-      .from("wedding_members")
-      .select("id, profiles(full_name)")
-      .in("id", memberIds);
-    for (const m of members ?? []) {
-      const p = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
-      if (p?.full_name) memberNames.set(m.id, p.full_name);
-    }
-  }
-
-  const phoneByHousehold = new Map<string, string>();
-  for (const gp of guestPhones) {
-    if (!phoneByHousehold.has(gp.household_id)) {
-      phoneByHousehold.set(gp.household_id, gp.phone);
-    }
-  }
-
-  const at = await linkBase(supabase, wedding);
-  const couple = coupleName(wedding);
-  const from = twilioFrom();
-  const noPhone = households.filter((h) => !phoneByHousehold.has(h.id)).map((h) => h.name);
-  const sendable = households.filter((h) => phoneByHousehold.has(h.id));
-  let sent = 0;
-  let failed = 0;
-
-  const sizes = await householdSizes(
-    supabase,
-    wedding.id,
-    sendable.map((h) => h.id),
-  );
-  for (const h of sendable) {
-    const phone = phoneByHousehold.get(h.id)!;
-    const sender = (h.managed_by ? memberNames.get(h.managed_by) : null) ?? couple;
-    const body = await smsFor(
-      wedding,
-      kind,
-      note,
-      { code: h.rsvp_code, language: h.preferred_language, people: sizes.get(h.id) },
-      sender,
-      at,
-    );
-
-    try {
-      const msg = await tw.messages.create({ from, to: phone, body });
-      await supabase.from("sms_sends").insert({
-        wedding_id: wedding.id,
-        household_id: h.id,
-        kind,
-        to_phone: phone,
-        twilio_sid: msg.sid,
-        status: "sent",
-        sent_by: user.id,
-      });
-      sent++;
-    } catch (e: unknown) {
-      const errMsg = e instanceof Error ? e.message.slice(0, 500) : "Unknown error";
-      console.error("[sendRsvpSms]", errMsg);
-      await supabase.from("sms_sends").insert({
-        wedding_id: wedding.id,
-        household_id: h.id,
-        kind,
-        to_phone: phone,
-        status: "failed",
-        error: errMsg,
-        sent_by: user.id,
-      });
-      failed++;
-    }
-  }
-
-  revalidatePath("/app/rsvp");
-  return { ok: true, data: { sent, failed, noPhone } };
 }
 
 // ---------- notifications ----------
