@@ -732,6 +732,18 @@ export type PlaylistSongRow = WeddingScoped & {
   priority: PlaylistPriority;
 };
 
+// ---------- Reminders ----------
+
+/** The couple's reminder page; null texts = the standard ones. */
+export type WeddingReminderRow = Timestamps & {
+  wedding_id: string;
+  image_path: string | null;
+  title: string | null;
+  message: string | null;
+  closing: string | null;
+  translations: Translations;
+};
+
 export type PlanName = "free" | "plus" | "pro";
 export type SubscriptionRow = Timestamps & {
   id: string;
@@ -868,6 +880,7 @@ export type Database = {
       music_suggestions: Table<MusicSuggestionRow, "wedding_id" | "title">;
       playlist_categories: Table<PlaylistCategoryRow, "wedding_id" | "name">;
       playlist_songs: Table<PlaylistSongRow, "wedding_id" | "category_id" | "title">;
+      wedding_reminders: Table<WeddingReminderRow, "wedding_id">;
       paperwork_items: Table<PaperworkItemRow, "wedding_id" | "person" | "title">;
       wedding_photos: Table<WeddingPhotoRow, "wedding_id" | "uploader_name" | "file_path">;
       save_the_dates: Table<SaveTheDateRow, "wedding_id">;
@@ -942,6 +955,7 @@ export type Database = {
       site_has_password: { Args: { p_wedding_id: string }; Returns: boolean };
       sync_reminders: { Args: { p_wedding_id: string }; Returns: number };
       get_page_languages: { Args: { p_kind: string; p_key: string }; Returns: Json };
+      get_reminder: { Args: { p_code?: string; p_slug?: string }; Returns: Json };
       get_rsvp_extras: { Args: { p_code: string }; Returns: Json };
       set_rsvp_language: { Args: { p_code: string; p_language: string }; Returns: undefined };
       apply_seating_changes: { Args: { p_layout_id: string; p_changes: Json }; Returns: undefined };

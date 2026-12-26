@@ -111,7 +111,6 @@
       "languageSet": "他们的家庭现在将以{language}接收所有内容",
       "languageDefault": "与我们相同（{language}）",
       "email": "给他们的家庭发邮件",
-      "emailTip": "邮件邀请或提醒",
       "delete": "删除 {who}",
       "deleteTitle": "删除 {who}？",
       "deleteText": "他们的同伴、活动邀请、标签和座位规则也会被删除。此操作无法撤销。",

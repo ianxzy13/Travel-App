@@ -111,7 +111,6 @@
       "languageSet": "世帯はすべて{language}で受け取ります",
       "languageDefault": "私たちと同じ（{language}）",
       "email": "世帯にメールする",
-      "emailTip": "招待やリマインダーのメール",
       "delete": "{who}を削除",
       "deleteTitle": "{who}を削除しますか？",
       "deleteText": "同伴者、イベントへの招待、タグ、席のルールも削除されます。元に戻せません。",

@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import {
+  BellRing,
   Check,
   Copy,
   ExternalLink,
@@ -10,7 +12,6 @@ import {
   MailOpen,
   MailWarning,
   MessageCircle,
-  MessageSquare,
   MoreHorizontal,
   Music,
   PenLine,
@@ -44,7 +45,7 @@ import type { RsvpSettingsValues } from "@/lib/validation/rsvp";
 import { RecordReplyDialog } from "./record-reply-dialog";
 import type { RsvpPageSetup } from "./rsvp-page-card";
 import { RsvpSetup } from "./rsvp-setup";
-import { SendInviteDialog } from "./send-invite-dialog";
+import { SendEmailDialog } from "./send-email-dialog";
 
 type Filter = "all" | "waiting" | "replied" | "partial" | "not_emailed";
 
@@ -60,7 +61,6 @@ type Props = {
   home: RsvpHome;
   couple: string;
   emailConfigured: boolean;
-  smsConfigured: boolean;
   adminConfigured: boolean;
   canEdit: boolean;
   focusHouseholdId?: string;
@@ -91,17 +91,13 @@ function useCopy() {
 }
 
 export function RsvpDashboard(props: Props) {
-  const { data, siteUrl, home, canEdit, emailConfigured, smsConfigured } = props;
+  const { data, siteUrl, home, canEdit, emailConfigured } = props;
   const t = useTranslations("rsvpAdmin");
   const copy = useCopy();
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [sending, setSending] = useState<{
-    ids: string[];
-    kind: "invitation" | "reminder";
-    channel: "email" | "sms" | "both";
-  } | null>(null);
+  const [sending, setSending] = useState<string[] | null>(null); // household ids
   const [recording, setRecording] = useState<{ name: string; code: string } | null>(null);
   const closeRecording = useCallback(() => setRecording(null), []);
 
@@ -137,6 +133,11 @@ export function RsvpDashboard(props: Props) {
     });
   }, [invited, filter, search]);
 
+  // first those who got no invitation email yet, then everyone who hasn't replied
+  const unanswered = invited.filter((h) => h.reply.status !== "replied");
+  const notEmailed = unanswered.filter((h) => !h.lastEmail);
+  const toInvite = notEmailed.length ? notEmailed : unanswered;
+
   const selectedIds = visible.filter((h) => selected.has(h.id)).map((h) => h.id);
   const inviteTargets = (ids: string[]) =>
     data.households
@@ -145,7 +146,6 @@ export function RsvpDashboard(props: Props) {
         id: h.id,
         name: h.name,
         hasEmail: h.guests.some((g) => g.email && !g.isPlusOne),
-        hasPhone: h.guests.some((g) => g.phone && !g.isPlusOne),
       }));
 
   const publicUrl = rsvpPageLink(siteUrl, home);
@@ -166,17 +166,15 @@ export function RsvpDashboard(props: Props) {
               >
                 <Copy aria-hidden /> {t("copyPage")}
               </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/app/reminders">
+                  <BellRing aria-hidden /> {t("reminders.title")}
+                </Link>
+              </Button>
               <Button
                 size="sm"
                 disabled={counts.waiting + counts.partial === 0}
-                onClick={() =>
-                  setSending({
-                    ids: invited.filter((h) => h.reply.status !== "replied").map((h) => h.id),
-                    kind: counts.not_emailed === counts.all ? "invitation" : "reminder",
-                    channel:
-                      emailConfigured && smsConfigured ? "both" : emailConfigured ? "email" : "sms",
-                  })
-                }
+                onClick={() => setSending(toInvite.map((h) => h.id))}
               >
                 <Send aria-hidden /> {t("sendInvitations")}
               </Button>
@@ -280,39 +278,10 @@ export function RsvpDashboard(props: Props) {
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() =>
-                              setSending({
-                                ids: selectedIds,
-                                kind: "invitation",
-                                channel:
-                                  emailConfigured && smsConfigured
-                                    ? "both"
-                                    : emailConfigured
-                                      ? "email"
-                                      : "sms",
-                              })
-                            }
+                            onClick={() => setSending(selectedIds)}
                           >
                             <Send aria-hidden />{" "}
                             {t("sendInvitationCount", { count: selectedIds.length })}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() =>
-                              setSending({
-                                ids: selectedIds,
-                                kind: "reminder",
-                                channel:
-                                  emailConfigured && smsConfigured
-                                    ? "both"
-                                    : emailConfigured
-                                      ? "email"
-                                      : "sms",
-                              })
-                            }
-                          >
-                            <Send aria-hidden /> {t("sendReminder")}
                           </Button>
                         </div>
                       )}
@@ -339,18 +308,7 @@ export function RsvpDashboard(props: Props) {
                             })
                           }
                           onRecord={() => setRecording({ name: h.name, code: h.code })}
-                          onSend={() =>
-                            setSending({
-                              ids: [h.id],
-                              kind: h.lastEmail ? "reminder" : "invitation",
-                              channel:
-                                emailConfigured && smsConfigured
-                                  ? "both"
-                                  : emailConfigured
-                                    ? "email"
-                                    : "sms",
-                            })
-                          }
+                          onSend={() => setSending([h.id])}
                         />
                       ))}
                     </ul>
@@ -402,16 +360,11 @@ export function RsvpDashboard(props: Props) {
         </TabsContent>
       </Tabs>
 
-      <SendInviteDialog
+      <SendEmailDialog
         open={!!sending}
         onOpenChange={(o) => !o && setSending(null)}
-        households={sending ? inviteTargets(sending.ids) : []}
+        households={sending ? inviteTargets(sending) : []}
         emailConfigured={emailConfigured}
-        smsConfigured={smsConfigured}
-        couple={props.couple}
-        siteUrl={siteUrl}
-        defaultKind={sending?.kind}
-        defaultChannel={sending?.channel}
         onSent={() => setSelected(new Set())}
       />
       <RecordReplyDialog household={recording} onClose={closeRecording} />
@@ -578,8 +531,6 @@ function HouseholdRow({
   const whatsapp = guestPhone
     ? `https://wa.me/${guestPhone.replace(/\D/g, "")}?text=${waText}`
     : `https://wa.me/?text=${waText}`;
-  const smsBody = encodeURIComponent(shareText);
-  const smsLink = guestPhone ? `sms:${guestPhone}?body=${smsBody}` : `sms:?body=${smsBody}`;
   const emailSubject = encodeURIComponent(t("shareEmailSubject", { couple }));
   const emailBody = encodeURIComponent(shareText);
   const guestEmail = h.guests.find((g) => g.email && !g.isPlusOne)?.email;
@@ -668,11 +619,6 @@ function HouseholdRow({
               </a>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
-              <a href={smsLink} target="_blank" rel="noreferrer">
-                <MessageSquare aria-hidden /> {t("textMessage")}
-              </a>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
               <a href={emailLink} target="_blank" rel="noreferrer">
                 <Mail aria-hidden /> {t("emailLink")}
               </a>
@@ -691,8 +637,8 @@ function HouseholdRow({
                 <DropdownMenuItem onSelect={onRecord}>
                   <PenLine aria-hidden /> {t("record")}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={onSend} disabled={!hasEmail && !guestPhone}>
-                  <Send aria-hidden /> {h.lastEmail ? t("sendReminder") : t("sendInvitation")}
+                <DropdownMenuItem onSelect={onSend} disabled={!hasEmail}>
+                  <Send aria-hidden /> {t("sendInvitation")}
                 </DropdownMenuItem>
               </>
             )}

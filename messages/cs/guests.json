@@ -111,7 +111,6 @@
       "languageSet": "Jejich domácnosti teď dostanou vše v jazyce: {language}",
       "languageDefault": "Stejný jako náš ({language})",
       "email": "Napsat jejich domácnostem",
-      "emailTip": "Pozvánka nebo připomínka e-mailem",
       "delete": "Smazat: {who}",
       "deleteTitle": "Smazat: {who}?",
       "deleteText": "Smažou se i jejich doprovody, pozvánky, štítky a pravidla zasedacího pořádku. Nelze to vrátit.",

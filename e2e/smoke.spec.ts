@@ -6,6 +6,7 @@ const APP_PAGES = [
   "/app",
   "/app/guests",
   "/app/rsvp",
+  "/app/reminders",
   "/app/seating",
   "/app/budget",
   "/app/vendors",
@@ -19,7 +20,7 @@ const APP_PAGES = [
   "/app/settings",
 ];
 
-const PUBLIC_PAGES = ["/", "/login", "/r", `/w/${DEMO_SLUG}`, `/rsvp/${DEMO_SLUG}`];
+const PUBLIC_PAGES = ["/", "/login", "/r", `/w/${DEMO_SLUG}`, `/rsvp/${DEMO_SLUG}`, `/rsvp/${DEMO_SLUG}/reminder`];
 
 /** Opens a page and checks the things every page must get right. */
 async function checkPage(page: Page, path: string) {

@@ -348,7 +348,6 @@
     "personal": "{you, select, one {Ce lien est rien que pour toi. Merci de ne pas le partager.} other {Ce lien est personnel à votre foyer. Merci de ne pas le partager.}}",
     "subjectInvite": "Vous êtes invités : le mariage de {couple}",
     "subjectReminder": "{you, select, one {Rappel : réponds à l’invitation au mariage de {couple}} other {Rappel : répondez à l’invitation au mariage de {couple}}}",
-    "smsInvite": "{sender} : Invitation au mariage ! {you, select, one {Réponds} other {Répondez}} ici : {link}",
     "smsReminder": "{sender} : Petit rappel : {you, select, one {réponds} other {répondez}} à l’invitation ici : {link}"
   },
   "travelEmail": {

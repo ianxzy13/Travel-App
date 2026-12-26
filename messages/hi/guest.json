@@ -348,7 +348,6 @@
     "personal": "यह लिंक केवल आपके परिवार के लिए है। कृपया इसे साझा न करें।",
     "subjectInvite": "निमंत्रण: {couple} की शादी",
     "subjectReminder": "रिमाइंडर: कृपया {couple} की शादी के लिए उपस्थिति बताएँ",
-    "smsInvite": "{sender}: शादी का निमंत्रण! यहाँ जवाब दें: {link}",
     "smsReminder": "{sender}: एक याद दिलाना – कृपया यहाँ जवाब दें: {link}"
   },
   "travelEmail": {

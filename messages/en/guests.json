@@ -14,7 +14,11 @@
     "noMatch": "No guests match your search and filters.",
     "clearAll": "Clear search and filters",
     "showing": "Showing {shown} of {total} guests",
-    "ageGroups": { "adult": "Adult", "child": "Child", "infant": "Infant" },
+    "ageGroups": {
+      "adult": "Adult",
+      "child": "Child",
+      "infant": "Infant"
+    },
     "sideOf": "{name}’s side",
     "both": "Both",
     "guestOf": "{name}’s guest",
@@ -107,7 +111,6 @@
       "languageSet": "Their households now get everything in {language}",
       "languageDefault": "Same as ours ({language})",
       "email": "Email their households",
-      "emailTip": "Email invitation or reminder",
       "delete": "Delete {who}",
       "deleteTitle": "Delete {who}?",
       "deleteText": "Their plus-ones, event invitations, tags and seating rules will be deleted too. This can’t be undone.",

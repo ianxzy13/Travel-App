@@ -111,7 +111,6 @@
       "languageSet": "Njihova gospodinjstva zdaj vse dobijo v jeziku: {language}",
       "languageDefault": "Enako kot najin ({language})",
       "email": "Pošlji e-pošto njihovim gospodinjstvom",
-      "emailTip": "Vabilo ali opomnik po e-pošti",
       "delete": "Izbriši: {who}",
       "deleteTitle": "Izbrišem: {who}?",
       "deleteText": "Izbrisani bodo tudi njihovi spremljevalci, povabila na dogodke, oznake in pravila sedežnega reda. Tega ni mogoče razveljaviti.",

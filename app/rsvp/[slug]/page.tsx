@@ -1,43 +1,20 @@
-import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { CodeForm } from "@/components/rsvp/code-form";
 import { FindInvitation } from "@/components/rsvp/find-invitation";
 import { RsvpFrame } from "@/components/rsvp/rsvp-frame";
-import type { Accent, Translations } from "@/lib/database.types";
-import { localized } from "@/lib/i18n/content";
-import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { createClient } from "@/lib/supabase/server";
-
-type PublicWedding = {
-  slug: string;
-  partner_a_name: string;
-  partner_b_name: string;
-  wedding_date: string | null;
-  location: string | null;
-  accent: Accent;
-  languages: string[];
-  translations: Translations;
-};
-
-const loadWedding = cache(async (slug: string) => {
-  if (!isSupabaseConfigured) return null;
-  const supabase = await createClient();
-  const [{ data }, locale] = await Promise.all([
-    supabase.rpc("get_wedding_public", { p_slug: slug }),
-    getLocale(),
-  ]);
-  const w = data as PublicWedding | null;
-  return w ? localized(w, locale, ["location"]) : null;
-});
+import { loadPublicWedding } from "@/lib/rsvp/public-wedding";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const [w, t] = await Promise.all([loadWedding((await params).slug), getTranslations("rsvp")]);
+  const [w, t] = await Promise.all([
+    loadPublicWedding((await params).slug),
+    getTranslations("rsvp"),
+  ]);
   return {
     title: {
       absolute: w ? `${t("title")} · ${w.partner_a_name} & ${w.partner_b_name}` : t("title"),
@@ -53,7 +30,7 @@ export default async function FindInvitationPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [w, t] = await Promise.all([loadWedding(slug), getTranslations("rsvp")]);
+  const [w, t] = await Promise.all([loadPublicWedding(slug), getTranslations("rsvp")]);
   if (!w) notFound();
 
   return (

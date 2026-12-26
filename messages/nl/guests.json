@@ -111,7 +111,6 @@
       "languageSet": "Hun huishoudens krijgen nu alles in het {language}",
       "languageDefault": "Zelfde als de onze ({language})",
       "email": "Hun huishoudens mailen",
-      "emailTip": "Uitnodiging of herinnering per e-mail",
       "delete": "{who} verwijderen",
       "deleteTitle": "{who} verwijderen?",
       "deleteText": "Hun introducés, uitnodigingen, labels en tafelregels worden ook verwijderd. Dit kan niet ongedaan worden gemaakt.",

@@ -111,7 +111,6 @@
       "languageSet": "Ihre Haushalte bekommen jetzt alles auf {language}",
       "languageDefault": "Wie unsere ({language})",
       "email": "E-Mail an ihre Haushalte",
-      "emailTip": "Einladung oder Erinnerung per E-Mail",
       "delete": "{who} löschen",
       "deleteTitle": "{who} löschen?",
       "deleteText": "Ihre Begleitungen, Einladungen, Tags und Sitzregeln werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen.",

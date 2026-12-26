@@ -111,7 +111,6 @@
       "languageSet": "Deras hushåll får nu allt på {language}",
       "languageDefault": "Samma som vårt ({language})",
       "email": "Mejla deras hushåll",
-      "emailTip": "Inbjudan eller påminnelse via mejl",
       "delete": "Ta bort {who}",
       "deleteTitle": "Ta bort {who}?",
       "deleteText": "Deras sällskap, inbjudningar, taggar och placeringsregler tas också bort. Det kan inte ångras.",

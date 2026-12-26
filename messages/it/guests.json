@@ -111,7 +111,6 @@
       "languageSet": "I loro nuclei ora ricevono tutto in {language}",
       "languageDefault": "Come la nostra ({language})",
       "email": "Scrivi ai loro nuclei",
-      "emailTip": "Invito o promemoria via email",
       "delete": "Elimina {who}",
       "deleteTitle": "Eliminare {who}?",
       "deleteText": "Verranno eliminati anche accompagnatori, inviti agli eventi, etichette e regole per i posti. Non si può annullare.",

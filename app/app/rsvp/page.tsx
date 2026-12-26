@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { RsvpDashboard } from "@/components/rsvp-admin/rsvp-dashboard";
 import { isEmailConfigured } from "@/lib/email/resend";
-import { isSmsConfigured } from "@/lib/sms/twilio";
 import { rsvpHome } from "@/lib/rsvp/home";
 import { loadRsvpDashboard } from "@/lib/rsvp/load";
 import { signPaths } from "@/lib/inspiration/load";
@@ -54,7 +53,6 @@ export default async function RsvpPage({
       home={home}
       couple={coupleName(wedding)}
       emailConfigured={isEmailConfigured}
-      smsConfigured={isSmsConfigured}
       adminConfigured={Boolean(process.env.SUPABASE_SECRET_KEY)}
       canEdit={canEdit(role)}
       focusHouseholdId={household}

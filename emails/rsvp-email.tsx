@@ -26,7 +26,6 @@ export type RsvpEmailText = {
 };
 
 export type RsvpEmailProps = {
-  kind: "invitation" | "reminder";
   /** language code for <html lang> */
   lang: string;
   rtl: boolean;
@@ -47,7 +46,7 @@ export type RsvpEmailProps = {
 
 const ACCENTS = { rose: "#9b5a63", sage: "#4f6b58" };
 
-/** Invitation / reminder email with the household's private RSVP link. */
+/** Invitation email with the household's private RSVP link. */
 export function RsvpEmail(p: RsvpEmailProps) {
   const color = ACCENTS[p.accent];
   const t = p.text;
@@ -166,7 +165,6 @@ const smallText = {
 
 // Sample data for the "react-email" preview tool.
 RsvpEmail.PreviewProps = {
-  kind: "invitation",
   lang: "en",
   rtl: false,
   text: {

@@ -111,7 +111,6 @@
       "languageSet": "Gia đình của họ giờ nhận mọi thứ bằng {language}",
       "languageDefault": "Giống chúng tôi ({language})",
       "email": "Gửi email cho gia đình họ",
-      "emailTip": "Email lời mời hoặc lời nhắc",
       "delete": "Xóa {who}",
       "deleteTitle": "Xóa {who}?",
       "deleteText": "Người đi kèm, lời mời sự kiện, nhãn và quy tắc chỗ ngồi của họ cũng sẽ bị xóa. Không thể hoàn tác.",
